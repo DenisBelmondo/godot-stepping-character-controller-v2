@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cxds2828q2kk0"]
+
+[ext_resource type="Texture2D" uid="uid://c5bqr6pvu2ulm" path="res://icon.svg" id="1_dkeku"]
+[ext_resource type="PackedScene" uid="uid://d3aavxodytivg" path="res://scenes/character.tscn" id="2_5orm7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5orm7"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0jfhv"]
+sky_material = SubResource("ProceduralSkyMaterial_5orm7")
+
+[sub_resource type="Environment" id="Environment_dlq7p"]
+background_mode = 2
+sky = SubResource("Sky_0jfhv")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5orm7"]
+albedo_texture = ExtResource("1_dkeku")
+uv1_triplanar = true
+
+[node name="Test" type="Node3D" unique_id=1646464574]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=686717417]
+environment = SubResource("Environment_dlq7p")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1085058481]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Character" parent="." unique_id=1460969699 instance=ExtResource("2_5orm7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1133878403]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1363457844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+flip_faces = true
+size = Vector3(10, 10, 10)
+material = SubResource("StandardMaterial3D_5orm7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1793520314]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 0, -0.43407416, -2.258819)
+operation = 2
+flip_faces = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1331053936]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 0, -0.33407417, -3.258819)
+operation = 2
+flip_faces = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1730417479]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 1, -0.23407418, -3.258819)
+operation = 2
+flip_faces = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1170094263]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 2, -0.13407418, -3.258819)
+operation = 2
+flip_faces = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1632261511]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 2, -0.08407417, -2.258819)
+operation = 2
+flip_faces = true
+size = Vector3(1, 1, 1.1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1092843431]
+transform = Transform3D(0.9659258, 7.713409e-09, -0.25881904, -0.25881904, 2.8786832e-08, -0.9659258, 0, 1, 2.9802322e-08, 3, 0.8659259, -2.258819)
+operation = 2
+flip_faces = true
+size = Vector3(1, 1, 3)

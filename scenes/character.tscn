@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d3aavxodytivg"]
+
+[ext_resource type="Script" uid="uid://b5vb6f2wa3lia" path="res://scripts/custom_character_body_3d.gd" id="1_agfs1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dkjbp"]
+height = 0.875
+radius = 0.25
+
+[node name="Character" type="Node3D" unique_id=1460969699]
+
+[node name="CustomCharacterBody3D" type="CharacterBody3D" parent="." unique_id=1829252741]
+wall_min_slide_angle = 0.0
+floor_constant_speed = true
+floor_snap_length = 0.38
+script = ExtResource("1_agfs1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CustomCharacterBody3D" unique_id=80049617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.438, 0)
+shape = SubResource("CylinderShape3D_dkjbp")
+
+[node name="OuterHead" type="Node3D" parent="CustomCharacterBody3D" unique_id=1102106621]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.641, 0)
+
+[node name="InnerHead" type="Node3D" parent="CustomCharacterBody3D/OuterHead" unique_id=1827749473]
+unique_name_in_owner = true
+
+[node name="Camera3D" type="Camera3D" parent="CustomCharacterBody3D/OuterHead/InnerHead" unique_id=1034646168]
