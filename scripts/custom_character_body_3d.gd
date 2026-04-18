@@ -109,7 +109,9 @@ func _step_move(_delta: float) -> void:
 
 	move_and_slide()
 
-	var is_falling: bool = vertical_velocity.dot(global_basis.y) > 0
+	vertical_velocity = velocity.project(global_basis.y)
 
-	if was_on_floor and not is_on_floor() and not is_falling:
+	var can_snap: bool = is_zero_approx(vertical_velocity.dot(global_basis.y))
+
+	if was_on_floor and not is_on_floor() and can_snap:
 		apply_floor_snap()
